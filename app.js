@@ -4,7 +4,7 @@ btn.addEventListener("click", getJoke);
 
 async function getJoke() {
     const type = document.getElementById("type").value;
-    const amount = document.getElementById("amount").value.trim();
+    const amount = document.getElementById("amount").value;
 
     const params = new URLSearchParams();
 
@@ -36,7 +36,7 @@ function displayJokes(data) {
             if (joke.type === 'single') {
                 return `<p>${joke.joke}</p>`;
             } else if (joke.type === 'twopart') {
-                return `<p>${joke.setup} — ${joke.delivery}</p>`;
+                return `<p>${joke.setup} --- ${joke.delivery}</p>`;
             }
             return '';
         }).join('');
